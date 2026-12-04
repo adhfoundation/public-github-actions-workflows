@@ -104,6 +104,9 @@ jobs:
             --dest-server ${{ vars.ARGOCD_DESTINATION_CLUSTER }} \
             --helm-set image.tag=${{ inputs.image-tag }} \
             --helm-set 'podLabels.tags\.datadoghq\.com/version'=${{ inputs.image-tag }} \
+            --helm-set 'podLabels.afya\.com\.br/repo-owner'=${{ github.repository_owner }} \
+            --helm-set 'podLabels.afya\.com\.br/repo'=${{ github.event.repository.name }} \
+            --helm-set 'podLabels.afya\.com\.br/revision'=${{ github.sha }} \
             --path ${{ inputs.argocd-chart-path }} \
             --project ${{ vars.ARGOCD_PROJECT }} \
             --repo ${{ inputs.argocd-chart-repo }} \
